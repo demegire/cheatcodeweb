@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import CLogo from '../CLogo';
 import { Backdrop, fmtNum, pct, pop, rise, ScreenShell, useStoryTime, Waiting } from '../kit';
 import { outBack, prog } from '../anim';
@@ -26,10 +27,10 @@ export default function SummaryScreen({ clock, stats, name, actions }: WrappedSc
   const hue = (t * 40) % 360;
 
   return (
-    <ScreenShell backdrop={backdrop}>
+    <ScreenShell backdrop={backdrop} className="[@media(max-height:700px)]:[zoom:0.88]">
       <div style={{ perspective: 900 }}>
         <div
-          className="relative w-[356px] max-w-[93vw] rounded-[28px] p-[3px]"
+          className="relative w-[356px] max-w-[93vw] [@media(max-height:700px)]:max-w-[min(356px,105vw)] rounded-[28px] p-[3px]"
           style={{
             transform: `rotateY(${(1 - flip) * 80}deg) rotateZ(${Math.sin(t * 0.8) * 1.2}deg)`,
             opacity: Math.min(1, prog(t, 0.2, 0.5) * 2),
@@ -126,8 +127,16 @@ export default function SummaryScreen({ clock, stats, name, actions }: WrappedSc
             )}
 
             {punchline && (
-              <div style={rise(t, 2.6)} className="mt-4 border-t border-white/10 pt-3">
-                <p className="text-[14px] leading-snug font-black text-[#fde047]">&ldquo;{punchline}&rdquo;</p>
+              <div style={rise(t, 2.6)} className="mt-4 flex items-center gap-3 border-t border-white/10 pt-3">
+                <Image
+                  src="/wrapped/lyric-sticker.webp"
+                  alt=""
+                  width={291}
+                  height={352}
+                  unoptimized
+                  className="h-auto w-[clamp(46px,14vw,56px)] shrink-0 -rotate-6 drop-shadow-md"
+                />
+                <p className="min-w-0 break-words text-[14px] leading-snug font-black text-[#fde047]">&ldquo;{punchline}&rdquo;</p>
               </div>
             )}
           </div>
