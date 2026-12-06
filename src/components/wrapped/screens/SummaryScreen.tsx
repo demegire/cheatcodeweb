@@ -29,7 +29,7 @@ export default function SummaryScreen({ clock, stats, name, actions }: WrappedSc
     <ScreenShell backdrop={backdrop}>
       <div style={{ perspective: 900 }}>
         <div
-          className="relative w-[330px] max-w-[88vw] rounded-[28px] p-[3px]"
+          className="relative w-[356px] max-w-[93vw] rounded-[28px] p-[3px]"
           style={{
             transform: `rotateY(${(1 - flip) * 80}deg) rotateZ(${Math.sin(t * 0.8) * 1.2}deg)`,
             opacity: Math.min(1, prog(t, 0.2, 0.5) * 2),
@@ -115,8 +115,18 @@ export default function SummaryScreen({ clock, stats, name, actions }: WrappedSc
               {country && <Chip value={`${country.flag} ${Math.round(stats.inflation!.share * 100)}%`} label="inflation" />}
             </div>
 
+            {stats.oddest && (
+              <div style={rise(t, 2.4)} className="mt-4">
+                <p className="text-[11px] font-bold text-white/50 uppercase tracking-wide">Best task</p>
+                {/* Shown like a row in the tracker */}
+                <p className="mt-1.5 rounded-lg bg-white px-3 py-1.5 text-[14px] leading-snug font-bold text-black break-words">
+                  {stats.oddest.task}
+                </p>
+              </div>
+            )}
+
             {punchline && (
-              <div style={rise(t, 2.5)} className="mt-4 border-t border-white/10 pt-3">
+              <div style={rise(t, 2.6)} className="mt-4 border-t border-white/10 pt-3">
                 <p className="text-[14px] leading-snug font-black text-[#fde047]">&ldquo;{punchline}&rdquo;</p>
               </div>
             )}

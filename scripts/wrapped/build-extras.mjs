@@ -52,6 +52,10 @@ for (const [name, p] of Object.entries(read(peoplePath))) {
     if (!p.hardTruths.every((h) => h.headline && h.body)) throw new Error(`${name}: each hard truth needs a headline and a body`);
     out.hardTruths = p.hardTruths;
   }
+  if (p.oddest) {
+    if (!p.oddest.task) throw new Error(`${name}: oddest needs a task`);
+    out.oddest = { task: p.oddest.task, ...(p.oddest.caption ? { caption: p.oddest.caption } : {}) };
+  }
   people[uidOf(name)] = out;
 }
 

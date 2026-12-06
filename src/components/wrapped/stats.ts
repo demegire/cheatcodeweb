@@ -52,6 +52,8 @@ export interface PersonExtras {
   rap?: Rap;
   /** Picked by the group from data-backed candidates; shown one card each. */
   hardTruths?: HardTruth[];
+  /** Their most out-of-the-ordinary task, as written, for the share card (caption kept, not shown). */
+  oddest?: { task: string; caption?: string };
   /** normTaskText(text) -> the real task it belongs to, so rewordings count together. */
   tasks?: Record<string, string>;
   /** One-liners shown under top tasks and failures, keyed by task label. */
@@ -204,6 +206,7 @@ export interface WrappedStats {
   /** The rap's pre-recorded vocal; null means the device's speech engine reads it. */
   vocalUrl: string | null;
   hardTruths: HardTruth[];
+  oddest: { task: string; caption?: string } | null;
 }
 
 /** Maps a task to the real task it belongs to (a label), or null when unknown. */
@@ -545,6 +548,7 @@ export function computeStats(data: WrappedData): WrappedStats | null {
     rap: data.extras?.people[me.uid]?.rap ?? null,
     vocalUrl: data.extras?.people[me.uid]?.rap?.timing ? (data.vocalUrl ?? null) : null,
     hardTruths: data.extras?.people[me.uid]?.hardTruths ?? [],
+    oddest: data.extras?.people[me.uid]?.oddest ?? null,
   };
 }
 
