@@ -1,6 +1,7 @@
 import React from 'react'
 import ShareButton from './ShareButton'
 import StatButton from './StatsButton'
+import WrappedButton from '../wrapped/WrappedButton'
 import {
   Bars3Icon,
   ChatBubbleLeftRightIcon,
@@ -34,6 +35,7 @@ export default function BottomBar({
           <span className="ml-1 text-sm hidden sm:inline">Menu</span>
         </button>
         <StatButton isStatView={isStatView} onStatView={onStatView} />
+        <WrappedButton groupId={groupId} />
         <ShareButton groupId={groupId} />
         <button
           onClick={onToggleRightSidebar}
