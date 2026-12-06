@@ -60,3 +60,8 @@ NEW pattern's is dominated by the *max* of round-trips in each layer. So:
 - This benchmark also doesn't reflect the second fix in this change set —
   removing the duplicate comments listener from `CommentSection.tsx` —
   which is a wasted listener rather than added latency.
+
+## wrapped/
+
+Offline data pipeline for the 2026 wrapped story (export, task classification,
+relationship statuses and raps, upload). See [`wrapped/README.md`](wrapped/README.md).

@@ -78,6 +78,7 @@ Tasks are keyed by `weekId` in ISO week format `YYYY-Www` (see `src/lib/dateUtil
 | Dashboard cache | `src/lib/dashboardCache.ts` — localStorage snapshot of the user's groups + members (`cc-dash-v1:{uid}`) for cache-first paint |
 | Comment photo API | `src/app/api/comment-photos/route.ts` |
 | Load benchmark | `scripts/bench-dashboard-load.mjs` (see `scripts/README.md`) |
+| 2026 Wrapped | `src/components/wrapped/` — `WrappedButton` (mobile bottom bar) opens `WrappedStory` (screen list, YouTube music clock, navigation); stats in `stats.ts`, data in `data.ts`, one file per screen in `screens/`. Offline extras (genres, relationships, raps) come from `/api/wrapped` (`wrapped2026/{groupId}`, admin-only); pre-recorded rap vocals from `/api/wrapped/vocal` (`wrapped2026/{groupId}/vocals/{uid}`), else the device's speech engine; pipeline in `scripts/wrapped/`. Dev preview: `/wrapped-preview` + `/api/wrapped-demo` |
 | Outer shell | `src/components/layout/MainLayout.tsx` — left sidebar (groups), right sidebar (comments), notification permission button, clones children to inject sidebar props |
 | Modals | `src/components/modals/{TutorialModal,PlusModal,ConfirmModal}.tsx` |
 | Login + onboarding | `src/components/auth/{LoginForm,ProfileSetup,...}.tsx` |
